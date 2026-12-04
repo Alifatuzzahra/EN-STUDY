@@ -1,0 +1,543 @@
+/* Pengaturan Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #263247
+    line-height 1.6;
+}
+
+/* Bagian Header */
+header {
+    background-color: #243b64;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: white;
+}
+
+header p {
+    margin-top: 8px;
+    color: #dce6f5;
+}
+
+/* Bagian Konten Utama */
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+main h2 {
+    color: #243b64;
+    margin-bottom: 12px;
+}
+
+main p {
+    color: #65738a;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 26px;
+    }
+    main {
+        margin: 20px 15px;
+        padding: 22px;
+    }
+}
+
+/* DASHBOARD EN-STUDY */
+
+.dashboard-heading {
+    margin-bottom: 25px;
+}
+
+.dashboard-heading h2 {
+    color: #243b64;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.dashboard-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* KARTU RINGKASAN */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.summary-card {
+    background-color: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e5eaf1;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.summary-card h3 {
+    color: #52627a;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.summary-number {
+    color: #243b64;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.summary-description {
+    color: #8793a5;
+    font-size: 12px;
+}
+
+/* RESPONSIVE UNTUK HP */
+
+@media (max-width: 600px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 23px;
+    }
+}
+
+/* NAVIGASI EN-STUDY */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    background-color: #ffffff;
+    padding: 18px 20px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #52627a;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #243b64;
+}
+
+.nav-link.active {
+    color: #243b64;
+    border-bottom: 3px solid #243b64;
+    padding-bottom: 7px;
+}
+
+/* NAVIGASI PADA HP */
+
+@media (max-width: 600px) {
+    .navbar {
+        justify-content: flex-start;
+        gap: 22px;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* BAGIAN JADWAL KULIAH */
+
+.schedule-section {
+    margin-top: 40px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: #243b64;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.schedule-container {
+    background-color: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.empty-schedule {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.empty-schedule h3 {
+    color: #243b64;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.empty-schedule p {
+    color: #8793a5;
+    font-size: 14px;
+}
+
+/* FORM TAMBAH JADWAL */
+
+.schedule-form {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.schedule-form h3,
+#scheduleList h3 {
+    color: #243b64;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#scheduleForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+}
+
+#scheduleForm label {
+    color: #52627a;
+    font-size: 13px;
+    font-weight: bold;
+    align-self: end;
+}
+
+#scheduleForm input,
+#scheduleForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #263247;
+}
+
+#scheduleForm input:focus,
+#scheduleForm select:focus {
+    outline: none;
+    border-color: #243b64;
+}
+
+.add-button {
+    grid-column: 1 / -1;
+    background-color: #243b64;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.add-button:hover {
+    background-color: #365584;
+}
+
+#scheduleList {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+}
+
+#scheduleList p {
+    color: #8793a5;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    #scheduleForm {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-form {
+        padding: 18px;
+    }
+}
+
+
+/* BAGIAN DAFTAR TUGAS */
+
+.task-section {
+    margin-top: 40px;
+}
+
+.task-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.task-form {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.task-form h3,
+#taskList h3 {
+    color: #243b64;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#taskForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+}
+
+#taskForm label {
+    color: #52627a;
+    font-size: 13px;
+    font-weight: bold;
+    align-self: end;
+}
+
+#taskForm input,
+#taskForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #263247;
+}
+
+#taskForm input:focus,
+#taskForm select:focus {
+    outline: none;
+    border-color: #243b64;
+}
+
+#taskList {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+}
+
+#taskList p {
+    color: #8793a5;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    #taskForm {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form {
+        padding: 18px;
+    }
+}
+
+/* BAGIAN KALENDER UJIAN */
+
+.exam-section {
+    margin-top: 40px;
+}
+
+.exam-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.exam-form {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.exam-form h3,
+#examList h3 {
+    color: #243b64;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#examForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+}
+
+#examForm label {
+    color: #52627a;
+    font-size: 13px;
+    font-weight: bold;
+    align-self: end;
+}
+
+#examForm input,
+#examForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #263247;
+}
+
+#examForm input:focus,
+#examForm select:focus {
+    outline: none;
+    border-color: #243b64;
+}
+
+#examList {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+}
+
+#examList p {
+    color: #8793a5;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    #examForm {
+        grid-template-columns: 1fr;
+    }
+
+    .exam-form {
+        padding: 18px;
+    }
+}
+/* =================================
+   PERUBAHAN JADWAL KULIAH
+================================= */
+
+.schedule-change-section {
+    margin-top: 30px;
+}
+
+.schedule-change-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+#scheduleChangeForm,
+#scheduleChangeList {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #e0e7f0;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+#scheduleChangeForm h3,
+#scheduleChangeList h3 {
+    color: #243b64;
+    margin-bottom: 20px;
+}
+
+#scheduleChangeForm label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #405577;
+}
+
+#scheduleChangeForm input,
+#scheduleChangeForm select,
+#scheduleChangeForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5deeb;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#scheduleChangeForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#scheduleChangeForm button,
+#scheduleChangeList button {
+    margin-top: 15px;
+    padding: 12px 18px;
+    background-color: #243b64;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#scheduleChangeForm button:hover,
+#scheduleChangeList button:hover {
+    background-color: #365582;
+}
+
+#scheduleChangeList > div {
+    padding: 18px;
+    margin-top: 15px;
+    border: 1px solid #e0e7f0;
+    border-radius: 10px;
+    background-color: #f8faff;
+}
+
+#scheduleChangeList h4 {
+    color: #243b64;
+    margin-bottom: 10px;
+}
+
+#scheduleChangeList p {
+    margin: 8px 0;
+}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EN-STUDY | Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>  
+    <header>
+        <h1>EN-STUDY</h1>
+        <p>Your Personal Student Planner</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#jadwal" class="nav-link">Jadwal Kuliah</a>
+        <a href="#tugas" class="nav-link">Daftar Tugas</a>
+        <a href="#ujian" class="nav-link">Ujian</a>
+    </nav>
+
+    <main class="dashboard" id="dashboard">
+
+        <section class="dashboard-heading">
+            <h2>
+                Dashboard
+            </h2>
+            <p>
+                Selamat datang kembali! Siap menjalani aktivitas kuliahmu?
+            </p>
+        </section>
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <h3>
+                    Jadwal Hari Ini
+                </h3>
+                <p class="summary-number" id="scheduleCount">0</p>
+                <p class="summary-description">Kelas terjadwal</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>
+                    Tugas Belum Selesai
+                </h3>
+                <p class="summary-number" id="taskCount">0</p>
+                <p class="summary-description">Tugas menunggu dikerjakan</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>
+                    Ujian Terdekat
+                </h3>
+                <p class="summary-number" id="examCount">0</p>
+                <p class="summary-description">Ujian yang akan datang</p>
+            </div>
+
+        </section>
+
+        <!-- BAGIAN PENGINGAT -->
+        <section class="reminder-section" id="pengingat">
+
+            <div class="section-heading">
+                <h2>Pengingat</h2>
+                <p>Tugas dan ujian yang perlu segera kamu perhatikan.</p>
+            </div>
+
+            <div id="reminderList">
+                <p>Belum ada pengingat.</p>
+            </div>
+
+        </section>
+
+        <!-- BAGIAN JADWAL KULIAH -->        
+        <section class="schedule-section" id="jadwal">
+
+            <div class="section-heading">
+                <h2>Jadwal Kuliah</h2>
+                <p>Kelola jadwal perkuliahan mingguanmu.</p>
+            </div>
+
+            <div class="schedule-container">
+                <div class="schedule-form">
+                    <h3>Tambah Jadwal Kuliah</h3>
+
+                    <form id="scheduleForm">
+
+                        <label for="courseName">Nama Mata Kuliah</label>
+                        <input
+                            type="text"
+                            id="courseName"
+                            placeholder="Contoh: Matematika Diskrit"
+                            required
+                        >
+
+                        <label for="courseDay">Hari</label>
+                        <select id="courseDay" required>
+                            <option value="">Pilih Hari</option>
+                            <option value="Senin">Senin</option>
+                            <option value="Selasa">Selasa</option>
+                            <option value="Rabu">Rabu</option>
+                            <option value="Kamis">Kamis</option>
+                            <option value="Jumat">Jumat</option>
+                            <option value="Sabtu">Sabtu</option>
+                        </select>
+
+                        <label for="startTime">Jam Mulai</label>
+                        <input type="time" id="startTime" required>
+
+                        <label for="endTime">Jam Selesai</label>
+                        <input type="time" id="endTime" required>
+
+                        <label for="courseRoom">Ruangan</label>
+                        <input
+                            type="text"
+                            id="courseRoom"
+                            placeholder="Contoh: R.203"
+                            required
+                        >
+
+                        <button type="submit" class="add-button">
+                            + Tambahkan Jadwal
+                        </button>
+
+                    </form>
+                </div>
+
+                <div id="scheduleList">
+                    <h3>Daftar Jadwal Kuliah</h3>
+                    <p>Belum ada jadwal yang ditambahkan.</p>
+                </div>
+            </div>
+
+        </section>
+            <!-- BAGIAN PERUBAHAN JADWAL -->
+        <section class="schedule-change-section" id="perubahan-jadwal">
+
+            <div class="section-heading">
+                <h2>Perubahan Jadwal Kuliah</h2>
+                <p>Catat perubahan jadwal kuliah sementara maupun permanen.</p>
+            </div>
+
+            <div class="schedule-change-container">
+
+                <form id="scheduleChangeForm">
+
+                    <h3>Tambah Perubahan Jadwal</h3>
+
+                    <label for="changeCourse">Nama Mata Kuliah</label>
+                    <input type="text" id="changeCourse" required>
+
+                    <label for="changeType">Jenis Perubahan</label>
+                    <select id="changeType" required>
+                        <option value="">Pilih Jenis Perubahan</option>
+                        <option value="Sementara">Sementara</option>
+                        <option value="Permanen">Permanen</option>
+                    </select>
+
+                    <label for="changeDay">Hari Baru</label>
+                    <select id="changeDay" required>
+                        <option value="">Pilih Hari</option>
+                        <option value="Senin">Senin</option>
+                        <option value="Selasa">Selasa</option>
+                        <option value="Rabu">Rabu</option>
+                        <option value="Kamis">Kamis</option>
+                        <option value="Jumat">Jumat</option>
+                        <option value="Sabtu">Sabtu</option>
+                        <option value="Minggu">Minggu</option>
+                    </select>
+
+                    <label for="changeStart">Jam Mulai Baru</label>
+                    <input type="time" id="changeStart" required>
+
+                    <label for="changeEnd">Jam Selesai Baru</label>
+                    <input type="time" id="changeEnd" required>
+
+                    <label for="changeRoom">Ruangan Baru</label>
+                    <input type="text" id="changeRoom">
+
+                    <label for="changeReason">Alasan Perubahan</label>
+                    <textarea id="changeReason" required></textarea>
+
+                    <label for="changeUntil">Tanggal Berakhir (Khusus Sementara)</label>
+                    <input type="date" id="changeUntil">
+
+                    <button type="submit">Simpan Perubahan Jadwal</button>
+
+                </form>
+
+            <div id="scheduleChangeList">
+                <h3>Daftar Perubahan Jadwal</h3>
+                <p>Belum ada perubahan jadwal.</p>
+            </div>
+
+            </div>
+
+        </section>
+        <!-- BAGIAN DAFTAR TUGAS --> 
+        <section class="task-section" id="tugas">
+
+            <div class="section-heading">
+                <h2>Daftar Tugas</h2>
+                <p>Catat dan kelola semua tugas perkuliahanmu.</p>
+            </div>
+
+            <div class="task-container">
+
+                <div class="task-form">
+
+                    <h3>Tambah Tugas Baru</h3>
+
+                    <form id="taskForm">
+
+                        <label for="taskName">Nama Tugas</label>
+                        <input
+                            type="text"
+                            id="taskName"
+                            placeholder="Contoh: Makalah Matematika Diskrit"
+                            required
+                        >
+
+                        <label for="taskCourse">Mata Kuliah</label>
+                        <input
+                            type="text"
+                            id="taskCourse"
+                            placeholder="Contoh: Matematika Diskrit"
+                            required
+                        >
+
+                        <label for="taskDeadline">Deadline</label>
+                        <input
+                            type="date"
+                            id="taskDeadline"
+                            required
+                        >
+
+                        <label for="taskDifficulty">Tingkat Kesulitan</label>
+                        <select id="taskDifficulty" required>
+                            <option value="">Pilih Tingkat Kesulitan</option>
+                            <option value="Mudah">Mudah</option>
+                            <option value="Sedang">Sedang</option>
+                            <option value="Sulit">Sulit</option>
+                        </select>
+
+                        <button type="submit" class="add-button">
+                            + Tambahkan Tugas
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div id="taskList">
+
+                    <h3>Daftar Tugas Saya</h3>
+
+                    <p>Belum ada tugas yang ditambahkan.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- BAGIAN KALENDER UJIAN -->
+        <section class="exam-section" id="ujian">
+
+            <div class="section-heading">
+                <h2>Kalender Ujian</h2>
+                <p>Catat dan pantau jadwal UTS serta UAS.</p>
+            </div>
+
+            <div class="exam-container">
+
+                <div class="exam-form">
+
+                    <h3>Tambah Jadwal Ujian</h3>
+
+                    <form id="examForm">
+
+                        <label for="examName">Nama Ujian</label>
+                        <select id="examName" required>
+                            <option value="">Pilih Jenis Ujian</option>
+                            <option value="UTS">UTS</option>
+                            <option value="UAS">UAS</option>
+                        </select>
+
+                        <label for="examCourse">Mata Kuliah</label>
+                        <input
+                            type="text"
+                            id="examCourse"
+                            placeholder="Contoh: Matematika Diskrit"
+                            required
+                        >
+
+                        <label for="examDate">Tanggal Ujian</label>
+                        <input type="date" id="examDate" required>
+
+                        <label for="examStart">Jam Mulai</label>
+                        <input type="time" id="examStart" required>
+
+                        <label for="examEnd">Jam Selesai</label>
+                        <input type="time" id="examEnd" required>
+
+                        <label for="examMethod">Metode Ujian</label>
+                        <select id="examMethod" required>
+                            <option value="">Pilih Metode</option>
+                            <option value="Online">Online</option>
+                            <option value="Offline">Offline</option>
+                            <option value="Hybrid">Hybrid</option>
+                        </select>
+
+                        <label for="examLocation">Lokasi / Tautan</label>
+                        <input
+                            type="text"
+                            id="examLocation"
+                            placeholder="Contoh: Ruang 203 atau link ujian"
+                            required
+                        >
+
+                        <button type="submit" class="add-button">
+                            + Tambahkan Ujian
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div id="examList">
+                    <h3>Daftar Jadwal Ujian</h3>
+                    <p>Belum ada ujian yang ditambahkan.</p>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+</body> 
+</html>
